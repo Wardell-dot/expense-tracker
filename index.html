@@ -18,7 +18,6 @@
             --income: #16a34a;
             --expense: #dc2626;
             --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
-            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
         }
 
         [data-theme="dark"] {
@@ -53,12 +52,56 @@
             align-items: center;
             border-bottom: 1px solid var(--border);
             background: var(--bg-secondary);
+            gap: 12px;
+            flex-wrap: wrap;
         }
 
         .logo {
             font-size: 20px;
             font-weight: 600;
             letter-spacing: -0.5px;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ── CURRENCY SELECTOR ── */
+        .currency-selector {
+            display: flex;
+            gap: 0;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .currency-btn {
+            padding: 8px 13px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+            border-right: 1px solid var(--border);
+            font-family: inherit;
+        }
+
+        .currency-btn:last-child {
+            border-right: none;
+        }
+
+        .currency-btn.active {
+            background: var(--text-primary);
+            color: var(--bg-secondary);
+        }
+
+        .currency-btn:not(.active):hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
         }
 
         .theme-toggle {
@@ -70,6 +113,7 @@
             font-size: 14px;
             color: var(--text-secondary);
             transition: all 0.2s;
+            font-family: inherit;
         }
 
         .theme-toggle:hover {
@@ -83,6 +127,7 @@
             padding: 48px 24px;
         }
 
+        /* ── BALANCE ── */
         .balance-card {
             background: var(--bg-secondary);
             border: 1px solid var(--border);
@@ -94,11 +139,24 @@
         }
 
         .balance-label {
-            font-size: 14px;
+            font-size: 12px;
             text-transform: uppercase;
             letter-spacing: 1px;
             color: var(--text-secondary);
-            margin-bottom: 8px;
+            margin-bottom: 6px;
+        }
+
+        .balance-currency-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            color: var(--text-tertiary);
+            margin-bottom: 12px;
         }
 
         .balance-amount {
@@ -115,6 +173,7 @@
             color: var(--expense);
         }
 
+        /* ── SUMMARY ── */
         .summary {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -151,6 +210,7 @@
             color: var(--expense);
         }
 
+        /* ── FORM ── */
         .form-card {
             background: var(--bg-secondary);
             border: 1px solid var(--border);
@@ -194,6 +254,8 @@
             font-size: 15px;
             font-family: inherit;
             transition: all 0.2s;
+            -webkit-appearance: none;
+            appearance: none;
         }
 
         input:focus,
@@ -203,9 +265,29 @@
             background: var(--bg-secondary);
         }
 
+        /* Amount field with currency prefix */
+        .amount-wrap {
+            position: relative;
+        }
+
+        .amount-prefix {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .amount-wrap input {
+            padding-left: 32px;
+        }
+
         .type-toggle {
             display: flex;
-            gap: 0;
             border: 1px solid var(--border);
             border-radius: 8px;
             overflow: hidden;
@@ -221,6 +303,7 @@
             font-weight: 500;
             cursor: pointer;
             transition: all 0.2s;
+            font-family: inherit;
         }
 
         .type-btn.active.income-btn {
@@ -248,19 +331,21 @@
             font-weight: 600;
             cursor: pointer;
             transition: all 0.2s;
+            font-family: inherit;
         }
 
         .btn-primary:hover {
-            opacity: 0.9;
+            opacity: 0.88;
             transform: translateY(-1px);
         }
 
+        /* ── FILTERS ── */
         .filter-bar {
             display: flex;
             gap: 12px;
             margin-bottom: 24px;
             overflow-x: auto;
-            padding-bottom: 8px;
+            padding-bottom: 4px;
         }
 
         .filter-btn {
@@ -273,6 +358,7 @@
             cursor: pointer;
             transition: all 0.2s;
             white-space: nowrap;
+            font-family: inherit;
         }
 
         .filter-btn.active {
@@ -285,6 +371,7 @@
             background: var(--bg-tertiary);
         }
 
+        /* ── TRANSACTIONS ── */
         .transactions-header {
             display: flex;
             justify-content: space-between;
@@ -317,18 +404,18 @@
             justify-content: space-between;
             align-items: center;
             transition: all 0.2s;
-            animation: slideIn 0.3s ease;
+            animation: slideIn 0.25s ease;
         }
 
         @keyframes slideIn {
             from {
                 opacity: 0;
-                transform: translateY(-10px);
+                transform: translateY(-8px);
             }
 
             to {
                 opacity: 1;
-                transform: translateY(0);
+                transform: none;
             }
         }
 
@@ -350,7 +437,9 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
+            font-size: 16px;
+            font-weight: 700;
+            flex-shrink: 0;
         }
 
         .icon-income {
@@ -366,12 +455,25 @@
         .transaction-details h4 {
             font-size: 15px;
             font-weight: 600;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
         }
 
         .transaction-meta {
             font-size: 13px;
             color: var(--text-tertiary);
+        }
+
+        /* Currency tag on each transaction */
+        .tx-currency {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            padding: 1px 6px;
+            border-radius: 3px;
+            border: 1px solid var(--border);
+            color: var(--text-tertiary);
+            margin-left: 6px;
+            vertical-align: middle;
         }
 
         .transaction-amount {
@@ -380,6 +482,7 @@
             display: flex;
             align-items: center;
             gap: 12px;
+            text-align: right;
         }
 
         .delete-btn {
@@ -387,9 +490,11 @@
             border: none;
             color: var(--text-tertiary);
             cursor: pointer;
-            padding: 4px;
+            padding: 4px 6px;
             opacity: 0;
             transition: all 0.2s;
+            font-size: 16px;
+            line-height: 1;
         }
 
         .transaction-item:hover .delete-btn {
@@ -406,16 +511,21 @@
             color: var(--text-tertiary);
         }
 
-        .empty-state-icon {
-            font-size: 48px;
+        .empty-state-symbol {
+            font-size: 40px;
+            font-weight: 700;
+            opacity: 0.15;
             margin-bottom: 16px;
-            opacity: 0.3;
         }
 
         .empty-state h3 {
             font-size: 18px;
             color: var(--text-secondary);
             margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            font-size: 14px;
         }
 
         @media (max-width: 640px) {
@@ -434,38 +544,50 @@
             main {
                 padding: 24px 16px;
             }
+
+            .currency-btn {
+                padding: 7px 10px;
+                font-size: 12px;
+            }
         }
     </style>
 </head>
 
 <body>
+
     <header>
         <div class="logo">Expense</div>
-        <button class="theme-toggle" onclick="toggleTheme()">
-            <span id="themeText">Dark</span>
-        </button>
+        <div class="header-controls">
+            <div class="currency-selector" id="currencySelector">
+                <button class="currency-btn active" onclick="setCurrency('NGN')" data-code="NGN">NGN</button>
+                <button class="currency-btn" onclick="setCurrency('USD')" data-code="USD">USD</button>
+                <button class="currency-btn" onclick="setCurrency('GBP')" data-code="GBP">GBP</button>
+                <button class="currency-btn" onclick="setCurrency('EUR')" data-code="EUR">EUR</button>
+            </div>
+            <button class="theme-toggle" onclick="toggleTheme()">
+                <span id="themeText">Dark</span>
+            </button>
+        </div>
     </header>
 
     <main>
-        <!-- Balance -->
         <div class="balance-card">
             <div class="balance-label">Total Balance</div>
-            <div class="balance-amount" id="balance">$0.00</div>
+            <div class="balance-currency-badge" id="currencyBadge">Nigerian Naira · NGN</div>
+            <div class="balance-amount" id="balance">0.00</div>
         </div>
 
-        <!-- Summary -->
         <div class="summary">
             <div class="summary-card">
                 <div class="summary-label">Income</div>
-                <div class="summary-amount income" id="totalIncome">+$0.00</div>
+                <div class="summary-amount income" id="totalIncome">0.00</div>
             </div>
             <div class="summary-card">
                 <div class="summary-label">Expenses</div>
-                <div class="summary-amount expense" id="totalExpense">-$0.00</div>
+                <div class="summary-amount expense" id="totalExpense">0.00</div>
             </div>
         </div>
 
-        <!-- Add Transaction -->
         <div class="form-card">
             <div class="form-grid">
                 <div class="form-group full-width">
@@ -479,44 +601,40 @@
                 </div>
                 <div class="form-group">
                     <label>Description</label>
-                    <input type="text" id="description" placeholder="e.g. Freelance work">
+                    <input type="text" id="description" placeholder="e.g. Freelance work" />
                 </div>
                 <div class="form-group">
-                    <label>Amount</label>
-                    <input type="number" id="amount" placeholder="0.00" step="0.01">
+                    <label>Amount (<span id="amountCurrencyLabel">NGN</span>)</label>
+                    <div class="amount-wrap">
+                        <span class="amount-prefix" id="amountSymbol">&#8358;</span>
+                        <input type="number" id="amount" placeholder="0.00" step="0.01" min="0" />
+                    </div>
                 </div>
                 <div class="form-group">
                     <label>Category</label>
-                    <select id="category">
-                        <option value="salary">Salary</option>
-                        <option value="freelance">Freelance</option>
-                        <option value="investment">Investment</option>
-                        <option value="other-income">Other Income</option>
-                    </select>
+                    <select id="category"></select>
                 </div>
                 <div class="form-group">
                     <label>Date</label>
-                    <input type="date" id="date">
+                    <input type="date" id="date" />
                 </div>
             </div>
             <button class="btn-primary" onclick="addTransaction()">Add Transaction</button>
         </div>
 
-        <!-- Filter -->
         <div class="filter-bar">
-            <button class="filter-btn active" onclick="filterTransactions('all')">All</button>
-            <button class="filter-btn" onclick="filterTransactions('income')">Income</button>
-            <button class="filter-btn" onclick="filterTransactions('expense')">Expenses</button>
+            <button class="filter-btn active" onclick="filterTransactions('all', event)">All</button>
+            <button class="filter-btn" onclick="filterTransactions('income', event)">Income</button>
+            <button class="filter-btn" onclick="filterTransactions('expense', event)">Expenses</button>
         </div>
 
-        <!-- Transactions -->
         <div class="transactions-header">
             <h2 class="section-title">Transactions</h2>
             <span class="transaction-count" id="transactionCount">0 transactions</span>
         </div>
         <div class="transaction-list" id="transactionList">
             <div class="empty-state">
-                <div class="empty-state-icon">$</div>
+                <div class="empty-state-symbol">+/-</div>
                 <h3>No transactions yet</h3>
                 <p>Add your first income or expense above</p>
             </div>
@@ -524,37 +642,97 @@
     </main>
 
     <script>
+        // ─────────────────────────────────────────────
+        // CURRENCY CONFIG
+        // Each currency has: symbol, name, locale for formatting
+        // ─────────────────────────────────────────────
+
+        const CURRENCIES = {
+            NGN: { symbol: '₦', name: 'Nigerian Naira', code: 'NGN', locale: 'en-NG' },
+            USD: { symbol: '$', name: 'US Dollar', code: 'USD', locale: 'en-US' },
+            GBP: { symbol: '£', name: 'British Pound', code: 'GBP', locale: 'en-GB' },
+            EUR: { symbol: '€', name: 'Euro', code: 'EUR', locale: 'de-DE' },
+        };
+
         let transactions = [];
         let currentType = 'income';
         let currentFilter = 'all';
+        let activeCurrency = 'NGN'; // default to Naira
 
-        // Category options based on type
         const categories = {
-            income: ['Salary', 'Freelance', 'Investment', 'Other Income'],
+            income: ['Salary', 'Freelance', 'Investment', 'Business', 'Other Income'],
             expense: ['Housing', 'Food', 'Transport', 'Utilities', 'Entertainment', 'Health', 'Shopping', 'Other']
         };
 
-        // Icons for categories
-        const categoryIcons = {
-            'Salary': '💼', 'Freelance': '💻', 'Investment': '📈', 'Other Income': '💰',
-            'Housing': '🏠', 'Food': '🍽️', 'Transport': '🚗', 'Utilities': '💡',
-            'Entertainment': '🎬', 'Health': '⚕️', 'Shopping': '🛍️', 'Other': '📦'
+        // Text initials shown inside transaction icons (no emojis)
+        const categoryInitials = {
+            'Salary': 'SL', 'Freelance': 'FL', 'Investment': 'IN', 'Business': 'BZ',
+            'Other Income': 'OT', 'Housing': 'HO', 'Food': 'FD', 'Transport': 'TR',
+            'Utilities': 'UT', 'Entertainment': 'EN', 'Health': 'HL',
+            'Shopping': 'SH', 'Other': 'OT'
         };
 
-        // Load theme
+        // ─────────────────────────────────────────────
+        // INIT
+        // ─────────────────────────────────────────────
+
         window.onload = function () {
             const savedTheme = localStorage.getItem('expenseTheme');
+            const savedCurrency = localStorage.getItem('expenseCurrency') || 'NGN';
+
             if (savedTheme === 'dark') {
                 document.documentElement.setAttribute('data-theme', 'dark');
                 document.getElementById('themeText').textContent = 'Light';
             }
 
-            // Set today's date
             document.getElementById('date').valueAsDate = new Date();
 
             loadTransactions();
+            setCurrency(savedCurrency, false); // false = don't save again on load
+            setType('income');
             updateUI();
         };
+
+        // ─────────────────────────────────────────────
+        // CURRENCY
+        // ─────────────────────────────────────────────
+
+        function setCurrency(code, save = true) {
+            activeCurrency = code;
+            const cur = CURRENCIES[code];
+
+            // Update header buttons
+            document.querySelectorAll('.currency-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.code === code);
+            });
+
+            // Update balance badge
+            document.getElementById('currencyBadge').textContent = `${cur.name} · ${cur.code}`;
+
+            // Update amount field symbol and label
+            document.getElementById('amountSymbol').textContent = cur.symbol;
+            document.getElementById('amountCurrencyLabel').textContent = cur.code;
+
+            if (save) localStorage.setItem('expenseCurrency', code);
+
+            updateUI();
+        }
+
+        // Format a number into the active currency string
+        function formatCurrency(amount) {
+            const cur = CURRENCIES[activeCurrency];
+            // Use Intl for proper comma/decimal formatting
+            return new Intl.NumberFormat(cur.locale, {
+                style: 'currency',
+                currency: cur.code,
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(Math.abs(amount));
+        }
+
+        // ─────────────────────────────────────────────
+        // THEME
+        // ─────────────────────────────────────────────
 
         function toggleTheme() {
             const html = document.documentElement;
@@ -571,50 +749,58 @@
             }
         }
 
+        // ─────────────────────────────────────────────
+        // TYPE TOGGLE
+        // ─────────────────────────────────────────────
+
         function setType(type) {
             currentType = type;
-
-            // Update buttons
             document.getElementById('incomeBtn').classList.toggle('active', type === 'income');
             document.getElementById('expenseBtn').classList.toggle('active', type === 'expense');
 
-            // Update category options
             const select = document.getElementById('category');
             select.innerHTML = categories[type].map(cat =>
-                `<option value="${cat.toLowerCase()}">${cat}</option>`
+                `<option value="${cat}">${cat}</option>`
             ).join('');
         }
+
+        // ─────────────────────────────────────────────
+        // ADD TRANSACTION
+        // Each transaction stores which currency it was added in
+        // ─────────────────────────────────────────────
 
         function addTransaction() {
             const description = document.getElementById('description').value.trim();
             const amount = parseFloat(document.getElementById('amount').value);
-            const category = document.getElementById('category');
-            const categoryText = category.options[category.selectedIndex].text;
+            const category = document.getElementById('category').value;
             const date = document.getElementById('date').value;
 
-            if (!description || !amount || amount <= 0 || !date) {
-                alert('Please fill in all fields with valid values');
-                return;
-            }
+            if (!description) { alert('Please enter a description.'); return; }
+            if (!amount || amount <= 0) { alert('Please enter a valid amount.'); return; }
+            if (!date) { alert('Please select a date.'); return; }
 
             const transaction = {
                 id: Date.now(),
                 type: currentType,
                 description: description,
                 amount: amount,
-                category: categoryText,
-                date: date
+                category: category,
+                date: date,
+                currency: activeCurrency   // stored per transaction
             };
 
             transactions.unshift(transaction);
             saveTransactions();
             updateUI();
 
-            // Reset form
             document.getElementById('description').value = '';
             document.getElementById('amount').value = '';
             document.getElementById('date').valueAsDate = new Date();
         }
+
+        // ─────────────────────────────────────────────
+        // DELETE
+        // ─────────────────────────────────────────────
 
         function deleteTransaction(id) {
             transactions = transactions.filter(t => t.id !== id);
@@ -622,83 +808,100 @@
             updateUI();
         }
 
-        function filterTransactions(filter) {
+        // ─────────────────────────────────────────────
+        // FILTER
+        // ─────────────────────────────────────────────
+
+        function filterTransactions(filter, event) {
             currentFilter = filter;
-
-            // Update filter buttons
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            event.target.classList.add('active');
-
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            if (event && event.target) event.target.classList.add('active');
             updateUI();
         }
 
+        // ─────────────────────────────────────────────
+        // UPDATE UI
+        // Totals only count transactions in the active currency
+        // Other-currency transactions are shown but tagged clearly
+        // ─────────────────────────────────────────────
+
         function updateUI() {
-            // Filter transactions
-            let filtered = transactions;
-            if (currentFilter !== 'all') {
-                filtered = transactions.filter(t => t.type === currentFilter);
-            }
+            // Filter by type
+            let filtered = currentFilter === 'all'
+                ? transactions
+                : transactions.filter(t => t.type === currentFilter);
 
-            // Calculate totals
-            const income = transactions
-                .filter(t => t.type === 'income')
-                .reduce((sum, t) => sum + t.amount, 0);
+            // Totals — only same-currency transactions count toward balance
+            const sameCurrency = transactions.filter(t => t.currency === activeCurrency);
 
-            const expense = transactions
-                .filter(t => t.type === 'expense')
-                .reduce((sum, t) => sum + t.amount, 0);
-
+            const income = sameCurrency.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+            const expense = sameCurrency.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
             const balance = income - expense;
 
-            // Update summary
-            document.getElementById('balance').textContent = formatCurrency(balance);
-            document.getElementById('balance').className = 'balance-amount ' + (balance >= 0 ? 'balance-positive' : 'balance-negative');
-            document.getElementById('totalIncome').textContent = '+' + formatCurrency(income);
-            document.getElementById('totalExpense').textContent = '-' + formatCurrency(expense);
-            document.getElementById('transactionCount').textContent = `${filtered.length} transaction${filtered.length !== 1 ? 's' : ''}`;
+            // Balance display
+            const balanceEl = document.getElementById('balance');
+            balanceEl.textContent = formatCurrency(balance);
+            balanceEl.className = 'balance-amount ' + (balance >= 0 ? 'balance-positive' : 'balance-negative');
+
+            document.getElementById('totalIncome').textContent = formatCurrency(income);
+            document.getElementById('totalExpense').textContent = formatCurrency(expense);
+            document.getElementById('transactionCount').textContent =
+                `${filtered.length} transaction${filtered.length !== 1 ? 's' : ''}`;
 
             // Render list
             const list = document.getElementById('transactionList');
 
             if (filtered.length === 0) {
                 list.innerHTML = `
-                    <div class="empty-state">
-                        <div class="empty-state-icon">$</div>
-                        <h3>No transactions found</h3>
-                        <p>${currentFilter === 'all' ? 'Add your first income or expense above' : 'No ' + currentFilter + ' transactions yet'}</p>
-                    </div>
-                `;
+                <div class="empty-state">
+                    <div class="empty-state-symbol">+/-</div>
+                    <h3>No transactions found</h3>
+                    <p>${currentFilter === 'all' ? 'Add your first income or expense above' : 'No ' + currentFilter + ' transactions yet'}</p>
+                </div>`;
                 return;
             }
 
-            list.innerHTML = filtered.map(t => `
-                <div class="transaction-item">
-                    <div class="transaction-info">
-                        <div class="transaction-icon icon-${t.type}">
-                            ${categoryIcons[t.category] || '$'}
-                        </div>
-                        <div class="transaction-details">
-                            <h4>${escapeHtml(t.description)}</h4>
-                            <div class="transaction-meta">${t.category} • ${formatDate(t.date)}</div>
-                        </div>
-                    </div>
-                    <div class="transaction-amount ${t.type}">
-                        ${t.type === 'income' ? '+' : '-'}${formatCurrency(t.amount)}
-                        <button class="delete-btn" onclick="deleteTransaction(${t.id})" title="Delete">×</button>
+            list.innerHTML = filtered.map(t => {
+                const cur = CURRENCIES[t.currency] || CURRENCIES['USD'];
+                const initials = categoryInitials[t.category] || t.category.substring(0, 2).toUpperCase();
+                const sign = t.type === 'income' ? '+' : '-';
+
+                // Format amount using transaction's own currency
+                const amountFormatted = new Intl.NumberFormat(cur.locale, {
+                    style: 'currency',
+                    currency: cur.code,
+                    minimumFractionDigits: 2
+                }).format(t.amount);
+
+                // Show currency tag if it differs from active currency
+                const currencyTag = t.currency !== activeCurrency
+                    ? `<span class="tx-currency">${t.currency}</span>`
+                    : '';
+
+                return `
+            <div class="transaction-item">
+                <div class="transaction-info">
+                    <div class="transaction-icon icon-${t.type}">${initials}</div>
+                    <div class="transaction-details">
+                        <h4>${escapeHtml(t.description)}${currencyTag}</h4>
+                        <div class="transaction-meta">${t.category} &middot; ${formatDate(t.date)}</div>
                     </div>
                 </div>
-            `).join('');
+                <div class="transaction-amount ${t.type}">
+                    ${sign}${amountFormatted}
+                    <button class="delete-btn" onclick="deleteTransaction(${t.id})" title="Delete">&times;</button>
+                </div>
+            </div>`;
+            }).join('');
         }
 
-        function formatCurrency(amount) {
-            return '$' + Math.abs(amount).toFixed(2);
-        }
+        // ─────────────────────────────────────────────
+        // HELPERS
+        // ─────────────────────────────────────────────
 
         function formatDate(dateString) {
             const date = new Date(dateString);
-            return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
         }
 
         function saveTransactions() {
@@ -707,9 +910,7 @@
 
         function loadTransactions() {
             const saved = localStorage.getItem('expenseTransactions');
-            if (saved) {
-                transactions = JSON.parse(saved);
-            }
+            if (saved) transactions = JSON.parse(saved);
         }
 
         function escapeHtml(text) {
